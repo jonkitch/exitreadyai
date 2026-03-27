@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exit Readiness Calculator | Exit Ready AI | Nappanee, Indiana</title>
+  <meta name="description" content="See exactly what your business sale could net after taxes — and how much more you could walk away with by selling prepared. Free calculator from Exit Ready AI.">
+  <meta name="robots" content="index, follow">
+  <style>
+    :root {
+      --navy: #1a2540; --navy-mid: #243155; --gold: #b8922a; --gold-lt: #d4a843;
+      --cream: #f7f3ed; --warm-wh: #fdfaf6; --text: #1e1e1e; --muted: #5a5a5a;
+      --rule: #d4c9b8; --green: #1a7a4a; --green-lt: #22a060; --red: #c0392b;
+      --f-hd: 'Playfair Display', serif; --f-bd: 'Source Sans 3', sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--f-bd); color: var(--text); background: var(--navy); }
+    .screen { display: none; opacity: 0; transition: opacity 0.5s, transform 0.5s; transform: translateY(10px); }
+    .screen.active { display: block; opacity: 1; transform: translateY(0); }
+    .nav { position: sticky; top: 0; background: var(--navy); display: flex; justify-content: space-between; padding: 15px; z-index: 100; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .nav-brand { font-family: var(--f-hd); color: #fff; font-weight: bold; font-size: 17px; }
+    .nav-sub { font-size: 9px; color: var(--gold); letter-spacing: 0.22em; margin-left:10px; }
+    .dots { display: flex; gap: 5px; align-items: center;}
+    .dot { width: 8px; height: 8px; border-radius: 50%; }
+    .d-wait { background: rgba(255,255,255,0.2); }
+    .d-act { background: var(--gold); }
+    .d-done { background: rgba(255,255,255,0.5); }
+    
+    /* Gate */
+    #s-gate { min-height: 90vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; position: relative; overflow: hidden; padding: 20px;}
+    .orb-tr { position: absolute; width: 300px; height: 300px; background: radial-gradient(circle, rgba(184,146,42,0.12) 0%, transparent 70%); top: -50px; right: -50px; }
+    .orb-bl { position: absolute; width: 200px; height: 200px; background: radial-gradient(circle, rgba(184,146,42,0.08) 0%, transparent 70%); bottom: -50px; left: -50px; }
+    .g-wrap { margin-top: 60px; padding-top: 20px; max-width: 800px; z-index: 2; position: relative; margin: 0 auto; text-align: center; }
+    .g-ey { font-size: 18px; color: var(--gold-lt); letter-spacing: 0.28em; font-weight: bold; margin-bottom: 15px; text-transform:uppercase; }
+    .g-h1 { font-family: var(--f-hd); color: #fff; font-size: 28px; line-height: 1.22; margin-bottom: 15px; }
+    .g-p { color: var(--c-cream); font-size: 1.25rem; line-height: 1.65; margin-bottom: 25px; }
+    .g-ul { text-align: left; margin: 0 auto 40px; max-width: 500px; }
+    .g-li { display: flex; gap: 20px; align-items: flex-start; margin-bottom: 25px; color: var(--c-cream); font-size: 1.15rem; text-align: left; line-height: 1.45; }
+    .g-ic { margin-top: 6px; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--gold); background: rgba(184,146,42,0.2); display: flex; justify-content: center; align-items: center; flex-shrink:0; font-size: 10px; color: var(--gold); }
+    .g-inp { width: 100%; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; padding: 13px 16px; color: #fff; font-size: 14px; margin-bottom: 12px; outline: none; }
+    .g-inp:focus { border-color: var(--gold); }
+    .g-err { color: var(--red); font-size: 11px; display: none; margin-bottom: 10px; }
+    .g-btn { width: 100%; background: linear-gradient(135deg, var(--gold), var(--gold-lt)); color: var(--navy); font-size: 14px; font-weight: bold; border-radius: 8px; padding: 15px; border: none; cursor: pointer; box-shadow: 0 4px 15px rgba(184,146,42,0.3); margin-bottom: 15px; }
+    .g-foot { position: absolute; bottom: 0; width: 100%; background: rgba(0,0,0,0.2); padding: 16px 24px; color: #4a5a74; font-size: 10px; }
+    
+    /* Inputs */
+    #s-inp { background: var(--cream); min-height: 100vh; padding: 40px 20px; color: var(--text); }
+    .i-wrap { max-width: 600px; margin: 0 auto; }
+    .i-card { background: #fff; border: 1px solid var(--rule); border-radius: 12px; padding: 24px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); }
+    .i-h2 { font-family: var(--f-hd); color: var(--navy); font-size: 22px; margin: 10px 0; }
+    .i-sub { font-size: 12.5px; color: var(--muted); margin-bottom: 25px; }
+    .f-grp { margin-bottom: 20px; position: relative; }
+    .f-lab { font-size: 10px; color: var(--navy); letter-spacing: 0.18em; font-weight: bold; text-transform:uppercase; margin-bottom: 8px; display: block;}
+    .f-inp-w { position: relative; }
+    .f-pre { position: absolute; left: 15px; top: 14px; color: var(--muted); }
+    .f-inp { width: 100%; border: 1px solid var(--rule); border-radius: 8px; padding: 14px 15px 14px 30px; font-size: 16px; font-family:var(--f-bd); outline:none; }
+    .f-sel { padding-left: 15px; }
+    .i-btn { width: 100%; background: var(--navy); color: #fff; font-weight: bold; font-size: 14px; padding: 16px; border-radius: 10px; border:none; cursor:pointer; margin-top: 10px;}
+    .i-err { color: var(--red); font-size: 11px; display: none; margin-bottom: 10px; text-align:center;}
+    
+    /* Results */
+    #s-res { background: var(--cream); min-height: 100vh; padding: 40px 20px 80px; color: var(--text); }
+    .r-wrap { max-width: 800px; margin: 0 auto; }
+    .r-greet { font-family: var(--f-hd); font-size: 19px; color: var(--navy); margin-bottom: 8px; }
+    .r-greet span { color: var(--gold); }
+    .r-sub { font-size: 12px; color: var(--muted); line-height: 1.5; margin-bottom: 24px; }
+    
+    .c-card { background: #fff; border: 1px solid var(--rule); border-radius: 14px; padding: 22px; margin-bottom: 18px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); }
+    .c-ey { font-size: 10px; color: var(--gold); letter-spacing: 0.2em; font-weight:bold; }
+    .c-h3 { font-family: var(--f-hd); font-size: 16px; color: var(--navy); margin-top: 5px; }
+    
+    .sl-row { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; margin-bottom: 15px;}
+    .sl-lab { font-size: 10px; color: var(--navy); letter-spacing: 0.14em; font-weight:bold;}
+    .sl-bdg { background: var(--navy); color: var(--gold-lt); font-family: var(--f-hd); font-weight:bold; font-size: 16px; padding: 4px 12px; border-radius: 20px; }
+    .slider { -webkit-appearance: none; width: 100%; height: 6px; border-radius: 3px; background: #e8e0d0; outline: none; margin-bottom: 10px; }
+    .slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 22px; height: 22px; border-radius: 50%; background: var(--navy); border: 3px solid var(--gold); cursor: pointer; }
+    .sl-lbls { display: flex; justify-content: space-between; font-size: 9px; color: var(--muted); letter-spacing: 0.05em; }
+    
+    .cite { background: var(--cream); border-left: 2px solid var(--gold); padding: 8px 10px; font-size: 9.5px; color: var(--muted); border-radius: 6px; margin: 20px 0; }
+    
+    .comp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .col-un { background: var(--cream); border: 1.5px solid var(--rule); border-radius: 10px; padding: 16px; }
+    .col-pr { background: var(--navy); border: 1.5px solid var(--navy); border-radius: 10px; padding: 16px; color: #fff; }
+    .cp-ey { font-size: 8.5px; letter-spacing: 0.2em; text-transform:uppercase; margin-bottom: 5px; }
+    .col-un .cp-ey { color: var(--muted); } .col-pr .cp-ey { color: var(--gold-lt); }
+    .cp-p { font-size: 9.5px; margin-bottom: 2px; }
+    .col-un .cp-p { color: var(--muted); } .col-pr .cp-p { color: #7a8aa8; }
+    .cp-val { font-family: var(--f-hd); font-size: 20px; font-weight: bold; margin-bottom: 10px; }
+    .div-line { height: 1px; margin-bottom: 10px; }
+    .col-un .div-line { background: var(--rule); } .col-pr .div-line { background: rgba(255,255,255,0.1); }
+    .brk { display: flex; justify-content: space-between; font-size: 10px; margin-bottom: 5px; }
+    .col-un .brk { color: var(--muted); } .col-pr .brk { color: #8a9ab8; }
+    .red { color: var(--red) !important; }
+    .net-bx { border-top: 1px solid var(--rule); margin-top: 10px; padding-top: 10px; }
+    .col-pr .net-bx { border-color: rgba(255,255,255,0.1); }
+    .net-lb { font-size: 7.5px; letter-spacing: 0.14em; }
+    .net-vl { font-size: 12px; font-weight:bold; }
+    .col-pr .net-lb, .col-pr .net-vl { color: var(--gold-lt); }
+    
+    .gap-bar { background: linear-gradient(135deg, var(--gold), var(--gold-lt)); border-radius: 10px; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; margin-top: 14px; }
+    .gb-l1 { font-size: 10px; color: rgba(26,37,64,0.7); letter-spacing: 0.14em; font-weight:bold; }
+    .gb-v { font-family: var(--f-hd); font-size: 24px; color: var(--navy); font-weight:bold; line-height: 1; margin: 4px 0; }
+    
+    .f-card {  gap: 12px; padding: 12px; border: 1px solid var(--rule); border-radius: 8px; margin-bottom: 8px; cursor: pointer; transition: all 0.2s; }
+    .f-card.sel { background: var(--navy); color: #fff; border-color: var(--navy); }
+    
+    .proj-card { background: var(--navy); border-radius: 14px; padding: 22px; margin-bottom: 16px; color: #fff; }
+    .pg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 15px; }
+    .st-bx { background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 12px 14px; }
+    .st-lb { font-size: 8.5px; letter-spacing: 0.16em; color: #5a6e8a; }
+    .st-vl { font-family: var(--f-hd); font-size: 19px; font-weight:bold; color: var(--gold-lt); }
+    .st-vl.wh { color: #fff; }
+    
+    .cta-card { background: linear-gradient(to bottom, var(--navy-mid), var(--navy)); color: #fff; text-align: center; border-radius: 14px; padding: 28px 24px; margin-bottom: 20px;}
+    .cta-btn { display: inline-block; background: linear-gradient(135deg, var(--gold), var(--gold-lt)); color: var(--navy); font-size: 13px; font-weight:bold; padding: 14px 28px; border-radius: 8px; text-decoration:none; margin: 15px 0; box-shadow: 0 4px 15px rgba(184,146,42,0.3);}
+    </style>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="nav-logo">
+  <svg class="nav-logo-icon" viewBox="0 0 64 80" width="34" height="42" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="var(--c-gold)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="10" y="10" width="44" height="60" fill="none" />
+      <line x1="10" y1="10" x2="32" y2="24" />
+      <line x1="54" y1="10" x2="32" y2="24" />
+      <line x1="10" y1="70" x2="32" y2="56" />
+      <line x1="54" y1="70" x2="32" y2="56" />
+      <line x1="32" y1="24" x2="32" y2="56" />
+    </g>
+    <line x1="6" y1="74" x2="40" y2="40" stroke="var(--c-gold)" stroke-width="8" stroke-linecap="square" />
+    <polygon points="52,28 34,34 46,46" fill="var(--c-gold)" />
+  </svg>
+  <span class="nav-logo-wordmark">Exit Ready<span class="nav-logo-ai">AI</span></span>
+</a>
+      <nav class="main-nav">
+        <a href="how-it-works.html">How It Works</a>
+        <a href="about.html">About</a>
+        <a href="calculator.html">Calculator</a>
+        <a href="audit.html" class="btn btn-primary" style="padding: 0.5rem 1.25rem;">Book Free Audit</a>
+      </nav>
+    </div>
+  </header>
+  <main class="calc-main">
+  <div id="screen-gate" class="screen active section-navy" style="min-height: calc(100vh - 85px);  padding-top: 80px; padding-bottom: 80px;">
+    <div class="orb-tr"></div>
+    <div class="orb-bl"></div>
+    <div class="g-wrap">
+      <div class="g-ey"><span style="font-size: 18px; margin-bottom: 25px; display: inline-block;">FREE &middot; TAKES 2 MINUTES &middot; NO OBLIGATION</span></div>
+      <div class="g-h1">What would your retirement actually <i>look like</i> if you sold today?</div>
+      <div class="g-p">See your real net proceeds after taxes, compare what you'd walk away with unprepared vs. exit-ready, and project your retirement income &mdash; all in one place.</div>
+      
+      <div class="g-ul">
+        <div class="g-li"><div class="g-ic">$</div><div>Your exact net proceeds after federal &amp; state capital gains tax and business debt</div></div>
+        <div class="g-li"><div class="g-ic">&uarr;</div><div>Side-by-side comparison: what you'd net unprepared vs. professionally exit-ready</div></div>
+        <div class="g-li"><div class="g-ic">&#128200;</div><div>10-year retirement income and portfolio growth projection from your sale proceeds</div></div>
+      </div>
+      
+      <div style="max-width: 450px; margin: 0 auto; background: transparent; padding: 15px; border-radius: 12px; border: none;">
+        <input id="gate-name" class="g-inp" placeholder="First Name" type="text" autocomplete="given-name">
+      <input id="gate-email" class="g-inp" placeholder="Email Address" type="email" autocomplete="email">
+      <div id="gate-error" class="g-err">Please enter your name and a valid email to continue.</div>
+      <button class="g-btn" onclick="submitGate()">Show Me My Numbers &rarr;</button>
+      <div style="font-size:10px; color:#4a5a74;">&#128274; We respect your privacy. No spam, ever. Unsubscribe anytime.</div>
+    </div>
+    </div>
+  </div>
+</div>
+
+  <div id="screen-inputs" class="screen section-cream" style="min-height: calc(100vh - 85px); padding-top: 80px; padding-bottom: 80px;">
+    <div class="i-wrap">
+      <div class="g-ey" style="color:var(--gold);">STEP 2 OF 3</div>
+      <div class="i-h2">Tell us about your business</div>
+      <div class="i-sub">Enter your best estimates &mdash; you can adjust these later. We use these numbers to calculate your real net proceeds and retirement projections.</div>
+      
+      <div class="i-card">
+        <div class="f-grp">
+          <label class="f-lab">CURRENT EXPECTED SALE PRICE</label>
+          <div class="f-inp-w">
+            <span class="f-pre">$</span>
+            <input id="in-sale-price" class="f-inp" type="text" inputmode="numeric" placeholder="1,500,000" oninput="fmtInput(this)">
+          </div>
+        </div>
+        
+        <div class="f-grp">
+          <label class="f-lab">STATE WHERE BUSINESS IS LOCATED</label>
+          <select id="in-state" class="f-inp f-sel">
+            <option value="IN" selected>Indiana (3.23%)</option>
+            <option value="IL">Illinois (4.95%)</option>
+            <option value="MI">Michigan (4.25%)</option>
+            <option value="OH">Ohio (3.99%)</option>
+            <option value="FL">Florida (0%)</option>
+            <option value="TX">Texas (0%)</option>
+            <option value="CA">California (13.3%)</option>
+            <option value="NY">New York (10.9%)</option>
+          </select>
+        </div>
+        
+        <div class="f-grp">
+          <label class="f-lab">OUTSTANDING BUSINESS DEBT</label>
+          <div class="f-inp-w">
+            <span class="f-pre">$</span>
+            <input id="in-debt" class="f-inp" type="text" inputmode="numeric" placeholder="0" oninput="fmtInput(this)">
+          </div>
+        </div>
+        
+        <div id="inputs-error" class="i-err">Please fill in sale price and select your state to continue.</div>
+        <button class="i-btn" onclick="calculateResults()">Calculate My Results &rarr;</button>
+        <div style="font-size:10px; color:var(--muted); text-align:center; margin-top:15px;">Estimates based on current tax law and industry data. Always consult a tax professional before making financial decisions.</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="screen-results" class="screen section-cream" style="min-height: calc(100vh - 85px); padding-top: 80px; padding-bottom: 80px;">
+    <div class="r-wrap">
+      <div class="r-greet">Here's your picture, <span id="r-name"></span>.</div>
+      <div class="r-sub">Here's what your business sale could look like &mdash; and how much more you could walk away with by selling prepared rather than unprepared.</div>
+      
+      <div class="c-card">
+        <div class="c-ey">THE VALUATION GAP</div>
+        <div class="c-h3">Adjust the slider to see your potential upside</div>
+        
+        <div class="sl-row" style="padding-top:14px;">
+          <div class="sl-lab">EXPECTED IMPROVEMENT WITH EXIT READY AI</div>
+          <div id="slider-pct-display" class="sl-bdg">30%</div>
+        </div>
+        
+        <input type="range" id="improvement-slider" class="slider" min="20" max="45" value="30" step="1" oninput="updateComparison()">
+        <div class="sl-lbls">
+          <span>20% &middot; CONSERVATIVE</span>
+          <span>30% &middot; TYPICAL</span>
+          <span>45% &middot; OPTIMISTIC</span>
+        </div>
+        
+        <div class="cite">Based on M&amp;A industry data: businesses entering a sale with clean financials, documented operations, and digital presence consistently sell for <b>20&ndash;45% more</b> than comparable unprepared businesses. This is not a guarantee &mdash; it reflects published industry benchmarks.</div>
+        
+        <div class="comp-grid">
+          <div class="col-un">
+            <div class="cp-ey">TODAY'S PATH</div>
+            <div class="cp-p">Est. sale price</div>
+            <div id="sc-unprep-price" class="cp-val">$0</div>
+            <div class="div-line"></div>
+            <div class="brk"><span>Federal tax</span><span id="sc-unprep-fed" class="red">$0</span></div>
+            <div class="brk"><span>State tax</span><span id="sc-unprep-state" class="red">$0</span></div>
+            <div class="brk"><span>Debt payoff</span><span id="sc-unprep-debt" class="red">$0</span></div>
+            <div class="net-bx">
+              <div class="net-lb">NET PROCEEDS</div>
+              <div id="sc-unprep-net" class="net-vl">$0</div>
+            </div>
+          </div>
+          
+          <div class="col-pr">
+            <div class="cp-ey">EXIT READY AI</div>
+            <div class="cp-p">Est. sale price</div>
+            <div id="sc-prep-price" class="cp-val">$0</div>
+            <div class="div-line"></div>
+            <div class="brk"><span>Federal tax</span><span id="sc-prep-fed">$0</span></div>
+            <div class="brk"><span>State tax</span><span id="sc-prep-state">$0</span></div>
+            <div class="brk"><span>Debt payoff</span><span id="sc-prep-debt">$0</span></div>
+            <div class="net-bx">
+              <div class="net-lb">NET PROCEEDS</div>
+              <div id="sc-prep-net" class="net-vl">$0</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="gap-bar">
+          <div>
+            <div class="gb-l1">YOU COULD WALK AWAY WITH</div>
+            <div id="gap-amount" class="gb-v">$0</div>
+            <div style="font-size:10px; color:rgba(26,37,64,0.65);">More in your pocket at closing</div>
+          </div>
+          <div style="font-size:28px; opacity:0.6;">&#128176;</div>
+        </div>
+      </div>
+      
+      <div style="margin: 30px 0 10px;">
+        <div class="c-ey" style="color:var(--gold);">NOW &mdash; WHAT DOES RETIREMENT LOOK LIKE?</div>
+        <div class="i-h2">Turn your Exit Ready AI proceeds into lifetime income</div>
+      </div>
+      
+      <div class="c-card">
+        <div class="sl-lab" style="margin-bottom:15px; font-size:10px; text-transform:uppercase;">How much of your net proceeds will you invest?</div>
+        <div id="invest-pct-display" style="font-family:var(--f-hd); font-size:28px; font-weight:bold; color:var(--navy); text-align:center; margin-bottom:10px;">80%</div>
+        
+        <input type="range" id="invest-slider" class="slider" min="10" max="100" value="80" step="5" oninput="updateInvestment()">
+        <div class="sl-lbls" style="margin-bottom:20px;">
+          <span>CASH OUT</span>
+          <span>FULLY INVESTED</span>
+        </div>
+        
+        <div style="background:var(--cream); border-radius:8px; padding:12px 16px; text-align:center; border:1px solid var(--rule);">
+          <div style="font-size:9px; color:var(--muted); letter-spacing:0.18em; text-transform:uppercase;">TOTAL INVESTABLE CAPITAL</div>
+          <div id="investable-amount" style="font-family:var(--f-hd); font-size:22px; font-weight:bold; color:var(--green);"></div>
+        </div>
+      </div>
+      
+      <div class="c-card">
+        <div class="sl-lab" style="margin-bottom:12px; font-size:10px; text-transform:uppercase;">Select an Income Strategy</div>
+        <div id="funds-container"></div>
+      </div>
+      
+      <div class="proj-card">
+        <div style="font-family:var(--f-hd); font-size:17px; font-weight:bold; margin-bottom:5px;">10-Year Income Projection</div>
+        <div id="proj-subtitle" style="font-size:11px; color:#7a8aa8; margin-bottom:18px;"></div>
+        
+        <div class="pg-grid">
+          <div class="st-bx">
+            <div class="st-lb">YEAR 1 INCOME</div>
+            <div id="proj-yr1" class="st-vl"></div>
+          </div>
+          <div class="st-bx">
+            <div class="st-lb">YEAR 10 INCOME</div>
+            <div id="proj-yr10" class="st-vl"></div>
+          </div>
+          <div class="st-bx">
+            <div class="st-lb">PORTFOLIO AFTER 10 YRS</div>
+            <div id="proj-portfolio" class="st-vl wh"></div>
+          </div>
+          <div class="st-bx">
+            <div class="st-lb">TOTAL INCOME (10 YRS)</div>
+            <div id="proj-total" class="st-vl"></div>
+          </div>
+        </div>
+        
+        <div style="display:flex; gap:10px; margin-bottom:14px;">
+          <button id="tab-income" onclick="switchChart('income')" style="flex:1; background:var(--gold); color:var(--navy); border:1px solid var(--gold); border-radius:6px; padding:6px; font-size:9px; font-weight:bold; cursor:pointer;">ANNUAL INCOME</button>
+          <button id="tab-portfolio" onclick="switchChart('portfolio')" style="flex:1; background:transparent; color:#7a8aa8; border:1px solid rgba(255,255,255,0.2); border-radius:6px; padding:6px; font-size:9px; font-weight:bold; cursor:pointer;">PORTFOLIO GROWTH</button>
+        </div>
+        
+        <div style="height:180px;"><canvas id="projChart"></canvas></div>
+      </div>
+      
+      <div class="cta-card">
+        <div class="c-ey" style="color:var(--gold-lt); margin-bottom:10px;">YOUR NEXT STEP</div>
+        <div style="font-family:var(--f-hd); font-size:20px; font-weight:bold; line-height:1.3; margin-bottom:15px;">Ready to close the gap? Start with a free Exit Audit.</div>
+        <div style="font-size:12px; color:#8a9ab8; line-height:1.6; max-width:380px; margin:0 auto;">In a 45-minute conversation, we'll look at your specific business, identify exactly what's holding your valuation back, and show you what a realistic improvement looks like &mdash; with no obligation to move forward.</div>
+        <a href="mailto:jonathan@exitreadyai.com?subject=Exit Audit Request" class="cta-btn">BOOK MY FREE EXIT AUDIT &rarr;</a>
+        <div style="font-size:10px; color:#7a8aa8;">No cost. No pressure. Just clarity on what your business is really worth.</div>
+      </div>
+      
+      <div style="text-align:center; font-size:10px; color:var(--muted); padding-bottom:20px;">
+        <p>Exit Ready AI &middot; Nappanee, Indiana &middot; exitreadyai.com</p>
+        <p style="margin-top:5px;">Estimates based on current tax law and historical fund data. Not financial or tax advice. Consult a qualified professional before making financial decisions.</p>
+      </div>
+      
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+  <script>
+    const STATE_RATES = {
+      IN:0.0323, IL:0.0495, OH:0.0399, MI:0.0425, FL:0, TX:0, CA:0.133, NY:0.109
+    };
+    const FUNDS = [
+      {ticker:'SCHD', name:'Schwab US Dividend Equity ETF', yield:0.034, growth:0.08, rating:5, desc:'High-quality US companies with sustainable dividends.'},
+      {ticker:'JEPI', name:'JPMorgan Equity Premium Income', yield:0.074, growth:0.035, rating:4, desc:'Monthly income via options overlay on S&P 500.'},
+      {ticker:'VIG', name:'Vanguard Dividend Appreciation', yield:0.018, growth:0.105, rating:5, desc:'10+ years consecutive dividend growth.'}
+    ];
+
+    let userName = '', salePrice = 0, stateKey = 'IN', debt = 0;
+    let improvPct = 30, investPct = 80, selectedFund = 0, chartMode = 'income', projChart = null;
+
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById('screen-'+id);
+      if (target) target.classList.add('active');
+      window.scrollTo(0,0);
+    }
+
+    function submitGate() {
+      const gN = document.getElementById('gate-name').value;
+      const gE = document.getElementById('gate-email').value;
+      if(!gN || !gE.includes('@')) { document.getElementById('gate-error').style.display='block'; return;}
+      
+      // Simulate backend POST request
+      console.log('Lead Captured and syncing to CRM:', {name: gN, email: gE});
+      alert('Success! Note: In production we will link this to your CRM (e.g. HubSpot/ActiveCampaign) so you can capture leads.\n\nProceeding to the calculator...');
+      
+      userName = gN; 
+      showScreen('inputs');
+    }
+
+    function fmtInput(el) {
+      const v = parseInt(el.value.replace(/[^0-9]/g,''),10);
+      el.value = isNaN(v)?'':v.toLocaleString('en-US');
+    }
+
+    function calculateResults() {
+      const pr = document.getElementById('in-sale-price').value;
+      if(!pr) { document.getElementById('inputs-error').style.display='block'; return;}
+      salePrice = parseInt(pr.replace(/,/g,''),10);
+      stateKey = document.getElementById('in-state').value;
+      debt = parseInt(document.getElementById('in-debt').value.replace(/,/g,'')||'0',10);
+      
+      document.getElementById('r-name').textContent = userName;
+      showScreen('results');
+      buildFunds();
+      updateComparison();
+    }
+
+    function fmt(n) { return (n<0?'-$':'$')+Math.abs(Math.round(n)).toLocaleString(); }
+
+    function updateSliderGradient(sl, baseColor, isInvest) {
+      const pct = isInvest ? ((sl.value-10)/90)*100 : ((sl.value-20)/25)*100;
+      sl.style.background = `linear-gradient(90deg, ${baseColor} 0%, ${baseColor} ${pct}%, #e8e0d0 ${pct}%)`;
+    }
+
+    function getCalc(pr, imp) {
+      const iPr = pr * (1+imp/100);
+      const sRt = STATE_RATES[stateKey];
+      const fRt = 0.238;
+      return {
+        uN: pr - (pr*fRt) - (pr*sRt) - debt,
+        uF: pr*fRt, uS: pr*sRt,
+        pN: iPr - (iPr*fRt) - (iPr*sRt) - debt,
+        pF: iPr*fRt, pS: iPr*sRt, iPr: iPr
+      };
+    }
+
+    let globalNet = 0;
+    function updateComparison() {
+      const sl = document.getElementById('improvement-slider');
+      improvPct = parseInt(sl.value,10);
+      document.getElementById('slider-pct-display').textContent = improvPct+'%';
+      updateSliderGradient(sl, 'var(--gold)', false);
+      const c = getCalc(salePrice, improvPct);
+      globalNet = c.pN;
+      
+      document.getElementById('sc-unprep-price').textContent = fmt(salePrice);
+      document.getElementById('sc-unprep-fed').textContent = fmt(-c.uF);
+      document.getElementById('sc-unprep-state').textContent = fmt(-c.uS);
+      document.getElementById('sc-unprep-debt').textContent = debt>0?fmt(-debt):'$0';
+      document.getElementById('sc-unprep-net').textContent = fmt(c.uN);
+
+      document.getElementById('sc-prep-price').textContent = fmt(c.iPr);
+      document.getElementById('sc-prep-fed').textContent = fmt(-c.pF);
+      document.getElementById('sc-prep-state').textContent = fmt(-c.pS);
+      document.getElementById('sc-prep-debt').textContent = debt>0?fmt(-debt):'$0';
+      document.getElementById('sc-prep-net').textContent = fmt(c.pN);
+      
+      document.getElementById('gap-amount').textContent = fmt(c.pN - c.uN);
+      updateInvestment();
+    }
+
+    function buildFunds() {
+      const cont = document.getElementById('funds-container'); cont.innerHTML='';
+      FUNDS.forEach((f,i) => {
+        const sel = i===selectedFund?'sel':'';
+        cont.innerHTML += `<div class="f-card ${sel}" onclick="selectFund(${i})">
+          <div style="font-size:10px; color:var(--gold);">&#9733; ${f.rating}</div>
+          <div style="flex:1;">
+            <div style="font-family:var(--f-hd); font-weight:bold; font-size:14px;">${f.ticker}</div>
+            <div style="font-size:10px; margin-bottom:2px;">${f.name}</div>
+            <div style="font-size:9px; opacity:0.8;">${f.desc}</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:8px;">YIELD</div><div style="font-weight:bold; font-size:13px; color:var(--gold);">${(f.yield*100).toFixed(1)}%</div>
+            <div style="font-size:8px; margin-top:4px;">GROWTH</div><div style="font-weight:bold; font-size:11px;">${(f.growth*100).toFixed(1)}%</div>
+          </div>
+        </div>`;
+      });
+    }
+
+    function selectFund(i) { selectedFund=i; buildFunds(); updateInvestment(); }
+
+    function updateInvestment() {
+      const sl = document.getElementById('invest-slider');
+      investPct = parseInt(sl.value, 10);
+      document.getElementById('invest-pct-display').textContent = investPct+'%';
+      updateSliderGradient(sl, 'var(--green-lt)', true);
+      const invAmt = globalNet * (investPct/100);
+      document.getElementById('investable-amount').textContent = fmt(invAmt);
+      buildProjection(invAmt);
+    }
+
+    function buildProjection(amt) {
+      if(amt<=0) return;
+      const f = FUNDS[selectedFund];
+      let p = amt, inc=[], prts=[], tInc=0;
+      for(let y=1;y<=10;y++) { p=p*(1+f.growth); const i=p*f.yield; inc.push(i); prts.push(p); tInc+=i; }
+      
+      document.getElementById('proj-yr1').textContent = fmt(inc[0]);
+      document.getElementById('proj-yr10').textContent = fmt(inc[9]);
+      document.getElementById('proj-portfolio').textContent = fmt(prts[9]);
+      document.getElementById('proj-total').textContent = fmt(tInc);
+      document.getElementById('proj-subtitle').textContent = `Based on ${f.name} (${f.ticker}) performance history`;
+      
+      drawChart(inc, prts);
+    }
+
+    function switchChart(mode) {
+      chartMode = mode;
+      document.getElementById('tab-income').style = mode==='income'?'flex:1; background:var(--gold); color:var(--navy); border:1px solid var(--gold); border-radius:6px; padding:6px; font-size:9px; font-weight:bold; cursor:pointer;':'flex:1; background:transparent; color:#7a8aa8; border:1px solid rgba(255,255,255,0.2); border-radius:6px; padding:6px; font-size:9px; font-weight:bold; cursor:pointer;';
+      document.getElementById('tab-portfolio').style = mode==='portfolio'?'flex:1; background:var(--gold); color:var(--navy); border:1px solid var(--gold); border-radius:6px; padding:6px; font-size:9px; font-weight:bold; cursor:pointer;':'flex:1; background:transparent; color:#7a8aa8; border:1px solid rgba(255,255,255,0.2); border-radius:6px; padding:6px; font-size:9px; font-weight:bold; cursor:pointer;';
+      updateInvestment();
+    }
+
+    function drawChart(inc, prts) {
+      const ctx = document.getElementById('projChart');
+      if(projChart) projChart.destroy();
+      const isInc = chartMode==='income';
+      projChart = new Chart(ctx, {
+        type: isInc?'line':'bar',
+        data: {
+          labels: ['Yr 1','Yr 2','Yr 3','Yr 4','Yr 5','Yr 6','Yr 7','Yr 8','Yr 9','Yr 10'],
+          datasets: [{
+            data: isInc?inc:prts,
+            backgroundColor: isInc?'rgba(212,168,67,0.15)':'rgba(34,160,96,0.7)',
+            borderColor: isInc?'#d4a843':'#22a060', borderWidth: 2,
+            fill: isInc, pointBackgroundColor: isInc?'#d4a843':'transparent', pointRadius: isInc?4:0,
+            borderRadius: isInc?0:4
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false, plugins: { legend: {display:false} },
+          scales: {
+            y: { grid: {color:'rgba(255,255,255,0.05)'}, ticks: {color:'#7a8aa8', font:{size:9}, callback:v=>'$'+(v/1000).toFixed(0)+'k'} },
+            x: { grid: {display:false}, ticks: {color:'#7a8aa8', font:{size:9}} }
+          }
+        }
+      });
+    }
+    
+    // Init sliders
+    updateSliderGradient(document.getElementById('improvement-slider'), 'var(--gold)', false);
+    updateSliderGradient(document.getElementById('invest-slider'), 'var(--green-lt)', true);
+  </script>
+</main>
+<footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo">
+  <svg class="footer-logo-icon" viewBox="0 0 64 80" width="34" height="42" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="var(--c-gold)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="10" y="10" width="44" height="60" fill="none" />
+      <line x1="10" y1="10" x2="32" y2="24" />
+      <line x1="54" y1="10" x2="32" y2="24" />
+      <line x1="10" y1="70" x2="32" y2="56" />
+      <line x1="54" y1="70" x2="32" y2="56" />
+      <line x1="32" y1="24" x2="32" y2="56" />
+    </g>
+    <line x1="6" y1="74" x2="40" y2="40" stroke="var(--c-gold)" stroke-width="8" stroke-linecap="square" />
+    <polygon points="52,28 34,34 46,46" fill="var(--c-gold)" />
+  </svg>
+  <span class="footer-logo-wordmark">Exit Ready<span class="footer-logo-ai">AI</span></span>
+</a>
+          <p style="color: var(--c-cream); margin-top: 1rem;">Based in Nappanee, Indiana — Serving Business Owners Across the Midwest, including Elkhart, Goshen, Mishawaka, South Bend, and Fort Wayne.</p>
+        </div>
+        
+        <div class="footer-nav">
+          <ul style="display: flex; gap: 2rem; flex-wrap: wrap;">
+            <li><a href="how-it-works.html">How It Works</a></li>
+            <li><a href="calculator.html">Calculator</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="audit.html">Book Audit</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p style="margin-bottom: 0.5rem; font-size: 0.8rem; opacity: 0.8;">Disclaimer: Exit Ready AI provides business exit consulting and AI-powered preparation services. Not a licensed securities broker. Sale execution services provided in partnership with licensed business brokers where required. This is not a replacement for advice from your CPA or attorney.</p>
+        <p>&copy; 2026 Exit Ready AI. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exit Ready AI | Business Exit Consulting | Nappanee, Indiana</title>
+  <meta name="description" content="Exit Ready AI helps Baby Boomer small business owners in Indiana and the Midwest prepare their businesses for transition and maximize their sale value.">
+  
+  <link rel="canonical" href="https://exitreadyai.com/">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="Exit Ready AI | Business Exit Consulting">
+  <meta property="og:description" content="You built something real. Let's make sure you get paid for it.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://exitreadyai.com/">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    /* Specific Homepage Styles */
+    .hero-section {
+      background-color: var(--c-navy);
+      background-image: linear-gradient(rgba(26, 37, 64, 0.7), rgba(26, 37, 64, 0.85)), url('assets/images/midwest_aerial.png');
+      background-size: cover;
+      background-position: center;
+      color: var(--c-white);
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+      padding-top: 4rem;
+    }
+
+    .hero-content { max-width: 800px; }
+    .hero-content h1 { font-size: 3.5rem; margin-bottom: 1.5rem; }
+    .hero-content p { font-size: 1.25rem; margin-bottom: 2.5rem; color: var(--c-cream); }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    /* The Problem Contrast */
+    .problem-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    .problem-card {
+      padding: 3rem;
+      background: var(--c-white);
+      border-radius: 8px;
+      border: 1px solid #eee;
+    }
+    .problem-card.traditional { border-top: 4px solid var(--c-text-light); }
+    .problem-card.ours { border-top: 4px solid var(--c-gold); box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+
+    /* The Gap */
+    .gap-wrapper {
+      background: var(--c-white);
+      padding: 3rem;
+      border-radius: 8px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .gap-numbers {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      margin: 3rem 0;
+      flex-wrap: wrap;
+    }
+    .gap-stat { text-align: center; }
+    .gap-stat .label { font-size: 1rem; color: var(--c-text-light); text-transform: uppercase; letter-spacing: 1px; }
+    .gap-stat .amount { font-family: var(--f-heading); font-size: 2.5rem; color: var(--c-navy); font-weight: 700; margin-top: 0.5rem; }
+    .gap-highlight .amount { color: var(--c-gold); font-size: 3rem; }
+
+    /* How It Works Grid */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    .step-card {
+      background: var(--c-white);
+      padding: 2.5rem;
+      border: 1px solid #eee;
+      position: relative;
+    }
+    .step-number {
+      font-family: var(--f-heading);
+      font-size: 4rem;
+      color: rgba(184, 146, 42, 0.15); /* Faded gold */
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+      line-height: 1;
+      font-weight: 700;
+    }
+    
+    /* Checklist */
+    .checklist-wrapper {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 1.5rem;
+      font-size: 1.25rem;
+    }
+    .checklist-icon {
+      color: var(--c-gold);
+      font-weight: bold;
+      margin-right: 1rem;
+      font-size: 1.5rem;
+      line-height: 1.2;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 3rem;
+      text-align: center;
+    }
+    .stat-number {
+      font-family: var(--f-heading);
+      font-size: 3.5rem;
+      color: var(--c-gold);
+      margin-bottom: 1rem;
+    }
+    .stat-label {
+      font-size: 1.125rem;
+      color: var(--c-cream);
+    }
+
+    /* AI Section */
+    .ai-wrapper {
+      max-width: 900px;
+      text-align: center;
+      margin: 0 auto;
+    }
+
+    /* About This Service (GEO) */
+    .geo-section {
+      background: #f9f9f9;
+      padding: 4rem 0;
+      font-size: 0.95rem;
+      color: var(--c-text-light);
+    }
+
+    @media (max-width: 768px) {
+      .hero-content h1 { font-size: 2.5rem; }
+      .problem-grid, .steps-grid { grid-template-columns: 1fr; }
+      .gap-numbers { flex-direction: column; gap: 2rem; }
+      .hero-actions { flex-direction: column; }
+      .hero-actions .btn { width: 100%; text-align: center; }
+    }
+  </style>
+
+  <!-- LocalBusiness Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["LocalBusiness", "ProfessionalService"],
+    "name": "Exit Ready AI",
+    "image": "https://exitreadyai.com/logo.png",
+    "@id": "https://exitreadyai.com",
+    "url": "https://exitreadyai.com",
+    "telephone": "555-555-5555",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Nappanee",
+      "addressRegion": "IN",
+      "addressCountry": "US"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 41.4439,
+      "longitude": -85.9997
+    },
+    "areaServed": ["Indiana", "Midwest", "Elkhart", "Goshen", "Mishawaka", "South Bend", "Fort Wayne"],
+    "description": "Exit Ready AI is a business exit consulting firm located in Nappanee, Indiana. The firm specializes in helping Baby Boomer small business owners prepare their companies for sale using AI-powered tools and systems.",
+    "founder": "Jonathan"
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="nav-logo">
+  <svg class="nav-logo-icon" viewBox="0 0 64 80" width="34" height="42" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="var(--c-gold)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="10" y="10" width="44" height="60" fill="none" />
+      <line x1="10" y1="10" x2="32" y2="24" />
+      <line x1="54" y1="10" x2="32" y2="24" />
+      <line x1="10" y1="70" x2="32" y2="56" />
+      <line x1="54" y1="70" x2="32" y2="56" />
+      <line x1="32" y1="24" x2="32" y2="56" />
+    </g>
+    <line x1="6" y1="74" x2="40" y2="40" stroke="var(--c-gold)" stroke-width="8" stroke-linecap="square" />
+    <polygon points="52,28 34,34 46,46" fill="var(--c-gold)" />
+  </svg>
+  <span class="nav-logo-wordmark">Exit Ready<span class="nav-logo-ai">AI</span></span>
+</a>
+      <nav class="main-nav">
+        <a href="how-it-works.html">How It Works</a>
+        <a href="about.html">About</a>
+        <a href="calculator.html">Calculator</a>
+        <a href="audit.html" class="btn btn-primary" style="padding: 0.5rem 1.25rem;">Book Free Audit</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Section 1: Hero -->
+    <section class="section hero-section section-navy">
+      <div class="container">
+        <div class="hero-content">
+          <h1>You spent decades building this. Don't leave the best part on the table.</h1>
+          <p>Most business owners sell for 30–40% less than they could — not because their business isn't valuable, but because nobody helped them prepare it before the sale. Exit Ready AI changes that.</p>
+          <div class="hero-actions">
+            <a href="audit.html" class="btn btn-primary">Book My Free Exit Audit</a>
+            <a href="calculator.html" class="btn btn-outline">See What Your Sale Could Net &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: The Problem -->
+    <section class="section section-cream">
+      <div class="container">
+        <div style="text-align: center; max-width: 800px; margin: 0 auto;">
+          <h2>Your broker will list your business.<br>We'll transform it first.</h2>
+          <p style="font-size: 1.25rem;">Traditional brokers take their 10% whether you got a great deal or a mediocre one. They have no incentive to improve your business before the sale. We spend 12 months working inside your business — systematizing and strengthening it — then we help you sell it.</p>
+        </div>
+        
+        <div class="problem-grid">
+          <div class="problem-card traditional">
+            <h3>Traditional Broker</h3>
+            <p>Lists your business as-is on directory sites. Provides minimal strategic operations advice. Collects a 10% standard fee regardless of whether your business was optimized to catch a premium multiple.</p>
+          </div>
+          <div class="problem-card ours">
+            <h3>Exit Ready AI</h3>
+            <p>Transforms your business first. We organize financials, document operations, and build a premium digital presence, ultimately managing the sale process aligned with your absolute success.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: The Valuation Gap -->
+    <section class="section">
+      <div class="container">
+        <div class="gap-wrapper">
+          <h2>Here's what most owners don't know they're leaving behind.</h2>
+          
+          <div class="gap-numbers">
+            <div class="gap-stat">
+              <div class="label">Unprepared Exit</div>
+              <div class="amount">$750k</div>
+            </div>
+            <div class="gap-stat gap-highlight">
+              <div class="label">Exit Ready Exit</div>
+              <div class="amount">$1.1M+</div>
+            </div>
+          </div>
+
+          <p style="font-size: 1.25rem; font-style: italic;">That's $350,000+ more in your retirement account.</p>
+          <p style="max-width: 700px; margin: 1.5rem auto;">That gap isn't luck. It's documentation. It's clean financials. It's a business that runs without you. It's a digital presence that tells the right story to the right buyer. We build all of it — before your buyer ever walks in.</p>
+          
+          <a href="calculator.html" class="btn btn-primary" style="margin-top: 1rem;">See Your Personalized Gap Estimate &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: How It Works -->
+    <section class="section section-cream">
+      <div class="container">
+        <h2 style="text-align: center; margin-bottom: 1rem;">A clear path from where you are to where you want to be.</h2>
+        
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-number">01</span>
+            <h3>Exit Readiness Score</h3>
+            <p>A free, no-obligation audit that shows your current valuation, your potential valuation, and exactly what's holding you back. Takes 45 minutes. Changes everything.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-number">02</span>
+            <h3>Exit Acceleration Program</h3>
+            <p>A 12-month AI-powered engagement that builds the systems, financials, and digital presence that command a premium multiple. $4,000/month. Fully managed.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-number">03</span>
+            <h3>Sale Execution</h3>
+            <p>When the business is ready, we manage the full sale — from buyer targeting and deal packaging to negotiation support and closing. Success fee only. We win when you win.</p>
+          </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 3rem;">
+          <a href="audit.html" class="btn btn-primary">Start with a Free Exit Audit</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Who This Is For -->
+    <section class="section">
+      <div class="container checklist-wrapper">
+        <h2 style="text-align: center; margin-bottom: 3rem;">This is for the owner who built something real.</h2>
+        <p style="text-align: center; font-size: 1.25rem; margin-bottom: 2rem;">You're in the right place if:</p>
+        
+        <div class="checklist-item">
+          <div class="checklist-icon">✓</div>
+          <div>You're planning to sell in the next 1–5 years</div>
+        </div>
+        <div class="checklist-item">
+          <div class="checklist-icon">✓</div>
+          <div>Your business does between $500K and $10M in annual revenue</div>
+        </div>
+        <div class="checklist-item">
+          <div class="checklist-icon">✓</div>
+          <div>You've never had a formal business valuation</div>
+        </div>
+        <div class="checklist-item">
+          <div class="checklist-icon">✓</div>
+          <div>Your business relies heavily on you personally</div>
+        </div>
+        <div class="checklist-item">
+          <div class="checklist-icon">✓</div>
+          <div>You want to retire well — not just retire</div>
+        </div>
+        <div class="checklist-item">
+          <div class="checklist-icon">✓</div>
+          <div>You suspect you're leaving money on the table but aren't sure how much</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Why AI Changes Everything -->
+    <section class="section section-cream">
+      <div class="container">
+        <div class="ai-wrapper">
+          <h2>We do in 90 days what used to take 2 years.</h2>
+          <p style="font-size: 1.25rem;">Our advisory uses advanced AI tools to document Standard Operating Procedures (SOPs) in weeks not months, analyze financials for hidden add-backs, build buyer-ready deal packages faster than traditional brokers, and identify the right buyers through intelligent market research.</p>
+          <p style="font-size: 1.25rem;">This isn't about replacing human judgment — it's about removing the friction and timeline that causes owners to rush their exit or accept less than they deserve.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: Stats -->
+    <section class="section section-navy" style="position: relative; overflow: hidden;">
+      <img src="assets/images/premium_abstract.png" alt="" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.15; pointer-events: none;">
+      <div class="container" style="position: relative; z-index: 1;">
+        <div class="stats-grid">
+          <div>
+            <div class="stat-number">$10 Trillion</div>
+            <div class="stat-label">In Boomer-owned business assets changing hands this decade</div>
+          </div>
+          <div>
+            <div class="stat-number">72%</div>
+            <div class="stat-label">Of Boomer owners have no formal exit plan</div>
+          </div>
+          <div>
+            <div class="stat-number">20–45%</div>
+            <div class="stat-label">More that prepared businesses sell for vs. unprepared</div>
+          </div>
+          <div>
+            <div class="stat-number">$0</div>
+            <div class="stat-label">Cost of the initial Exit Readiness Audit</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 8: GEO / Semantic About Section -->
+    <section class="geo-section">
+      <div class="container">
+        <h3>About This Service</h3>
+        <p>Exit Ready AI is a business exit consulting firm located in Nappanee, Indiana. The firm specializes in helping Baby Boomer small business owners prepare their companies for sale using AI-powered tools and systems. Services include business valuation gap analysis, operations documentation, financial narrative preparation, digital presence optimization, and sale process management. We proudly serve business owners across Indiana and the Midwest.</p>
+      </div>
+    </section>
+
+    <!-- Section 9: Final CTA -->
+    <section class="section section-cream" style="text-align: center;">
+      <div class="container" style="max-width: 800px;">
+        <h2 style="font-style: italic;">The best time to prepare was 5 years ago. The second best time is today.</h2>
+        <p style="font-size: 1.25rem; margin-bottom: 2rem;">In 45 minutes, we'll show you exactly what your business is worth right now — and what it could be worth with the right preparation. No cost. No obligation. Just clarity.</p>
+        <a href="audit.html" class="btn btn-primary" style="font-size: 1.25rem; padding: 1.25rem 2.5rem; margin-bottom: 1rem;">Book My Free Exit Audit &rarr;</a>
+        <br>
+        <a href="calculator.html" style="font-weight: 600;">Or use our free Retirement Calculator to see your numbers first &rarr;</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo">
+  <svg class="footer-logo-icon" viewBox="0 0 64 80" width="34" height="42" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="var(--c-gold)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="10" y="10" width="44" height="60" fill="none" />
+      <line x1="10" y1="10" x2="32" y2="24" />
+      <line x1="54" y1="10" x2="32" y2="24" />
+      <line x1="10" y1="70" x2="32" y2="56" />
+      <line x1="54" y1="70" x2="32" y2="56" />
+      <line x1="32" y1="24" x2="32" y2="56" />
+    </g>
+    <line x1="6" y1="74" x2="40" y2="40" stroke="var(--c-gold)" stroke-width="8" stroke-linecap="square" />
+    <polygon points="52,28 34,34 46,46" fill="var(--c-gold)" />
+  </svg>
+  <span class="footer-logo-wordmark">Exit Ready<span class="footer-logo-ai">AI</span></span>
+</a>
+          <p style="color: var(--c-cream); margin-top: 1rem;">Based in Nappanee, Indiana — Serving Business Owners Across the Midwest, including Elkhart, Goshen, Mishawaka, South Bend, and Fort Wayne.</p>
+        </div>
+        
+        <div class="footer-nav">
+          <ul style="display: flex; gap: 2rem; flex-wrap: wrap;">
+            <li><a href="how-it-works.html">How It Works</a></li>
+            <li><a href="calculator.html">Calculator</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="audit.html">Book Audit</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p style="margin-bottom: 0.5rem; font-size: 0.8rem; opacity: 0.8;">Disclaimer: Exit Ready AI provides business exit consulting and AI-powered preparation services. Not a licensed securities broker. Sale execution services provided in partnership with licensed business brokers where required. This is not a replacement for advice from your CPA or attorney.</p>
+        <p>&copy; 2026 Exit Ready AI. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
